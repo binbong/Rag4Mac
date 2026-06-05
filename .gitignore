@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# 本地私密配置
+rag4mac/config_local.py
+
+# 运行时数据
+logs/
+*.log
+data/*
+!data/.gitkeep

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rag4Mac</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css"
+    />
+    <link rel="stylesheet" href="/static/style.css?v=9" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="history-panel" id="history-panel">
+        <div class="panel-header">
+          <h2>历史对话</h2>
+          <button class="btn btn-ghost btn-icon" id="collapse-history-btn" type="button" title="收起历史">
+            ‹
+          </button>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </aside>
+
+      <button class="expand-rail" id="expand-history-btn" type="button" title="展开历史">›</button>
+
+      <section class="main">
+        <header class="topbar">
+          <div class="brand">
+            <div class="logo">R4</div>
+            <div>
+              <h1 id="app-title">Rag4Mac</h1>
+              <p id="app-subtitle">本地 RAG 助手</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-ghost" id="toggle-sources-btn" type="button">来源面板</button>
+            <button class="btn" id="new-chat-btn" type="button">新对话</button>
+          </div>
+        </header>
+
+        <div class="chat-wrap">
+          <div class="chat" id="chat"></div>
+          <button class="scroll-bottom-btn hidden" id="scroll-bottom-btn" type="button">
+            回到底部 ↓
+          </button>
+        </div>
+
+        <div class="composer">
+          <div class="status-bar" id="status-bar"></div>
+          <div class="composer-inner">
+            <textarea
+              id="question-input"
+              rows="1"
+              placeholder="输入问题，Enter 发送，Shift+Enter 换行..."
+            ></textarea>
+            <button class="btn btn-primary" id="send-btn" type="button">发送</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar" id="sources-panel">
+        <div class="panel-header">
+          <div>
+            <h2>检索来源</h2>
+            <p>语义检索 + 索引词命中</p>
+          </div>
+          <button class="btn btn-ghost btn-icon" id="close-sources-btn" type="button" title="收起来源">›</button>
+        </div>
+        <div class="sources" id="sources">
+          <div class="empty-sources">发送问题后，这里会显示检索到的课程资料</div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/static/app.js?v=10"></script>
+  </body>
+</html>
